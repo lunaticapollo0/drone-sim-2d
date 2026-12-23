@@ -1,0 +1,38 @@
+#pragma once
+#include <cstddef>
+#include <vector>
+//Declaration of the elements related to drone
+
+//Different states of drone
+enum class dronestate{
+    IDLE,FLYING,LANDED,CRASHED 
+};
+
+// Different reasons for a crash
+enum class CrashReason {
+    NONE,GROUND_IMPACT,OBSTACLE_HIT,BATTERY_DEPLETED,GEOFENCE_BREACH
+};
+
+namespace Axis{
+    constexpr std::size_t x{0};
+    constexpr std::size_t y{1};
+}
+
+//Structure of drone
+struct drone{
+//Crashreason
+CrashReason crash_reason = CrashReason::NONE;
+//Battery of drone
+double battery=100.0; 
+//State of drone
+dronestate state = dronestate::IDLE; //Initial drone state obv
+//Position, velocity and thrust of drone
+std::vector<double> pos{0.0,0.0};
+std::vector<double> velocity{0.0,0.0};
+std::vector<double> thrust{0.0,0.0};
+// refer to the vectors like pos[Axis::x]=new_x_pos; or thrust[Axis::y]=new_y_thrust;
+}; 
+
+//Function declarations using call by reference
+void movement_ofdrone(drone &drone,double dt); //dt=change in time //movement of drone
+void start_flight(drone& d); //start flying
