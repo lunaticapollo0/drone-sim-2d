@@ -1,6 +1,7 @@
 #pragma once
 #include <cstddef>
 #include <vector>
+#include <array>
 //Declaration of the elements related to drone
 
 //Different states of drone
