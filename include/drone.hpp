@@ -27,9 +27,9 @@ double battery=100.0;
 //State of drone
 dronestate state = dronestate::IDLE; //Initial drone state obv
 //Position, velocity and thrust of drone
-std::vector<double> pos{0.0,0.0};
-std::vector<double> velocity{0.0,0.0};
-std::vector<double> thrust{0.0,0.0};
+std::array<double,2> pos{0.0,0.0};
+std::array<double,2> velocity{0.0,0.0};
+std::array<double,2> thrust{0.0,0.0};
 // refer to the vectors like pos[Axis::x]=new_x_pos; or thrust[Axis::y]=new_y_thrust;
 }; 
 

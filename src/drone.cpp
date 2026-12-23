@@ -5,14 +5,14 @@ using namespace Axis;
 void start_flight(drone& drone) {
     //changing state of drone from idle to flying 
     if (drone.state == dronestate::IDLE && drone.battery > 0) { 
-    drone.state = dronestate::FLYING;
-        }
+            drone.state = dronestate::FLYING;
+    }
 }
 
 void movement_ofdrone(drone& drone,double dt) {
     //If the drone is not flying, return exits the function.
     if (drone.state != dronestate::FLYING) {
-    return;
+        return;
     }
     if (drone.battery <= 0) {
         drone.thrust[x] = 0;
