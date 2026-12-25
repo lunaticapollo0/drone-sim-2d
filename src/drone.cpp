@@ -2,14 +2,14 @@
 #include <cmath>
 //Function declaration using call by reference
 using namespace Axis;
-void start_flight(drone& drone) {
+void start_flight(Drone &drone) {
     //changing state of drone from idle to flying 
     if (drone.state == dronestate::IDLE && drone.battery > 0) { 
             drone.state = dronestate::FLYING;
     }
 }
 
-void movement_ofdrone(drone& drone,double dt) {
+void movement_ofdrone(Drone &drone,double dt) {
     //If the drone is not flying, return exits the function.
     if (drone.state != dronestate::FLYING) {
         return;
@@ -43,13 +43,5 @@ void movement_ofdrone(drone& drone,double dt) {
         drone.battery = 0;
         drone.thrust[x] = 0;
         drone.thrust[y] = 0;
-    }
-    if (drone.pos[y] <= 0) {
-        drone.pos[y] = 0;
-        drone.velocity[x] = 0;
-        drone.velocity[y] = 0;
-        if (drone.battery <= 0 || drone.thrust[y] <= 0) {
-            drone.state = dronestate::IDLE;
-        }
     }
 }
