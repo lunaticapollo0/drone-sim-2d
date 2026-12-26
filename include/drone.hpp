@@ -20,20 +20,21 @@ namespace Axis{
 }
 
 //Structure of drone
-struct drone{
-//Crashreason
-CrashReason crash_reason = CrashReason::NONE;
-//Battery of drone
-double battery=100.0; 
-//State of drone
-dronestate state = dronestate::IDLE; //Initial drone state obv
-//Position, velocity and thrust of drone
-std::array<double,2> pos{0.0,0.0};
-std::array<double,2> velocity{0.0,0.0};
-std::array<double,2> thrust{0.0,0.0};
-// refer to the vectors like pos[Axis::x]=new_x_pos; or thrust[Axis::y]=new_y_thrust;
+struct Drone{
+    //Crashreason
+    CrashReason crash_reason = CrashReason::NONE;
+    //Battery of drone
+    double battery=100.0; 
+    //State of drone
+    dronestate state = dronestate::IDLE; //Initial drone state obv
+    //Position, velocity and thrust of drone
+    std::array<double,2> pos{};
+    std::array<double,2> velocity{};
+    std::array<double,2> thrust{};
+    const std::array<float,2> size{4.2,4.2};
+    // refer to the vectors like pos[Axis::x]=new_x_pos; or thrust[Axis::y]=new_y_thrust;
 }; 
 
 //Function declarations using call by reference
-void movement_ofdrone(drone &drone,double dt); //dt=change in time //movement of drone
-void start_flight(drone& d); //start flying
+void movement_ofdrone(Drone &drone,double dt); //movement of drone
+void start_flight(Drone &d); //start flying
