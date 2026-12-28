@@ -1,40 +1,59 @@
 #pragma once
-#include <cstddef>
-#include <vector>
 #include <array>
-//Declaration of the elements related to drone
+#include <cstddef>
 
-//Different states of drone
-enum class dronestate{
-    IDLE,FLYING,LANDED,CRASHED 
+enum class dronestate {
+    IDLE, FLYING, LANDED, CRASHED
 };
 
-// Different reasons for a crash
 enum class CrashReason {
-    NONE,GROUND_IMPACT,OBSTACLE_HIT,BATTERY_DEPLETED,GEOFENCE_BREACH
+    NONE, GROUND_IMPACT, OBSTACLE_HIT, BATTERY_DEPLETED
 };
 
-namespace Axis{
+enum class ControlMode {
+    MANUAL,
+    AUTOPILOT,
+    AUTO_LAND
+};
+
+namespace Axis {
     constexpr std::size_t x{0};
     constexpr std::size_t y{1};
 }
 
-//Structure of drone
-struct Drone{
-    //Crashreason
-    CrashReason crash_reason = CrashReason::NONE;
-    //Battery of drone
-    double battery=100.0; 
-    //State of drone
-    dronestate state = dronestate::IDLE; //Initial drone state obv
-    //Position, velocity and thrust of drone
-    std::array<double,2> pos{};
-    std::array<double,2> velocity{};
-    std::array<double,2> thrust{};
-    const std::array<float,2> size{4.2,4.2};
-    // refer to the vectors like pos[Axis::x]=new_x_pos; or thrust[Axis::y]=new_y_thrust;
-}; 
+namespace ThrustLimits {
+    constexpr double MIN_X = -20.0;
+    constexpr double MAX_X =  20.0;
+    constexpr double MIN_Y =   0.0;
+    constexpr double MAX_Y =  20.0;
+}
 
-//Function declarations using call by reference
-void movement_ofdrone(Drone &drone,double dt); //movement of drone
-void start_flight(Drone &d); //start flying
+namespace Physics {
+    constexpr double GRAVITY = 9.81;           // m/s^2
+    constexpr double DRAG = 0.1;               // 1/s linear drag factor
+    constexpr double BATTERY_DRAIN_RATE = 0.02; // % per (m/s^2 * s)
+}
+
+//Structure of drone
+struct Drone {
+    CrashReason crash_reason = CrashReason::NONE;
+    double battery = 100.0;
+    dronestate state = dronestate::IDLE;
+
+    std::array<double, 2> pos{};                 // bottom-left corner (meters)
+    std::array<double, 2> velocity{};            // m/s
+    std::array<double, 2> thrust{};              // m/s^2
+    const std::array<float, 2> size{4.2f, 4.2f}; // width, height (meters)
+};
+
+void start_flight(Drone &drone);
+void reset(Drone &drone, std::array<double, 2> start_pos = {20.0, 10.0});
+void movement_ofdrone(Drone &drone, double dt);
+
+std::array<double, 2> compute_autopilot_thrust(const Drone &drone, std::array<double, 2> target);
+void auto_land(Drone &drone);
+
+//convertions (again, legal when i do it). -lunaticapollo0
+const char *state_to_string(dronestate state);
+const char *crash_reason_to_string(CrashReason reason);
+const char *mode_to_string(ControlMode mode);
